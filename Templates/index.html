@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Performance Prediction</title>
+    <link rel="stylesheet" href="/static/Style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>🎓 Student Performance Prediction</h2>
+        <p class="subtitle">Predict academic success using ML</p>
+
+        <form method="POST" action="/predict">
+            <div class="input-group">
+                <input type="number" name="age" required>
+                <label>Age</label>
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="studytime" min="1" max="4" required>
+                <label>Study Time (1–4)</label>
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="failures" min="0" max="3" required>
+                <label>Past Failures</label>
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="absences" required>
+                <label>Absences</label>
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="g1" min="0" max="20" required>
+                <label>G1 Score</label>
+            </div>
+
+            <div class="input-group">
+                <input type="number" name="g2" min="0" max="20" required>
+                <label>G2 Score</label>
+            </div>
+
+            <button type="submit">Predict Result</button>
+        </form>
+
+        {% if prediction %}
+            <div class="result">
+                {{ prediction }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
